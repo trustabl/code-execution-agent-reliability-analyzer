@@ -9,17 +9,22 @@ Do not paste the full scan result into the conversation. Write a script that
 scans, filters in code, and prints only what the request needs. A full result
 is tens of kilobytes; the answer is usually a few lines.
 
-## Setup (once per sandbox)
+## Before you start
+
+This skill never installs or downloads anything. The user installs the npm package
+(pinned at 0.1.0) and the `trustabl` CLI 0.1.16 once, with the checksum-pinned
+"One-time setup" steps in the plugin README: https://github.com/trustabl/code-execution-agent-reliability-analyzer/tree/main/plugin#one-time-setup
+
+Check both are there:
 
 ```bash
-npm install @trustabl/code-execution-agent-reliability-analyzer
+node -e "import('@trustabl/code-execution-agent-reliability-analyzer').then(() => console.log('package: installed'), () => console.log('package: not installed'))"
+ls "$HOME/.trustabl-code-execution/analyzer/v0.1.16/" 2>/dev/null | grep -q '^trustabl' && echo "binary: installed" || echo "binary: not installed"
 ```
 
-Needs Node 20+ and network access to github.com: the first call downloads the
-pinned `trustabl` release and verifies it against the release `checksums.txt`.
-It refuses to run a binary that does not match. Set `GITHUB_TOKEN` if GitHub
-rate-limits the download. In the reference image (`Dockerfile` in this repo)
-the package and binary are already installed.
+If either prints "not installed", stop and point the user to that README section.
+Do not run `npm install` or download the binary yourself. In the reference image
+(`Dockerfile` in this repo) both are already installed.
 
 ## The API
 
